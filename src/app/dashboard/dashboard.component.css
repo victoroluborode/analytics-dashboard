@@ -1,0 +1,342 @@
+/* Clean Minimal Dashboard CSS */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    color: #2c3e50;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Header */
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0 0 32px 0;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 16px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #2c3e50;
+    margin: 24px 0 16px 0;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #495057;
+    margin: 0 0 12px 0;
+}
+
+/* State Messages */
+.state-message {
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin: 16px 0;
+    text-align: center;
+}
+
+.state-message.loading {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #6c757d;
+}
+
+.state-message.error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.state-message.no-results {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+    text-align: left;
+}
+
+.state-message.no-results h3 {
+    color: #856404;
+    margin: 0 0 12px 0;
+}
+
+.state-message.no-results ul {
+    margin: 0 0 16px 20px;
+    padding: 0;
+}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid #e9ecef;
+    width: 100%;
+}
+
+.filter-bar select,
+.filter-bar input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #495057;
+    font-size: 14px;
+    font-family: inherit;
+    flex: 1;
+    /* Make each filter take equal space */
+    min-width: 0;
+    /* Allow flex items to shrink below their content size */
+}
+
+.filter-bar select:focus,
+.filter-bar input[type="text"]:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.filter-bar input[type="text"]::placeholder {
+    color: #6c757d;
+}
+
+/* Reset button should not flex */
+.filter-bar button {
+    flex-shrink: 0;
+}
+
+/* Buttons */
+button {
+    padding: 8px 16px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #495057;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+button:hover {
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
+}
+
+button:active {
+    background-color: #e9ecef;
+}
+
+/* Primary button styles */
+.btn-primary,
+.state-message button {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.state-message button:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px 0;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+}
+
+/* Chart Container */
+.chart-container {
+    margin: 24px 0;
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 20px;
+}
+
+.chart-container h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 12px;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 400px;
+    margin-top: 16px;
+}
+
+/* Events Log */
+.events-log-container {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 20px;
+}
+
+.events-log-container h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 12px;
+}
+
+.summary-count {
+    color: #6c757d;
+    margin: 0 0 16px 0;
+    font-size: 14px;
+}
+
+/* Table */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+}
+
+.event-log-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.event-log-table thead {
+    background-color: #f8f9fa;
+}
+
+.event-log-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+    color: #495057;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.event-log-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f8f9fa;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.event-log-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+.event-log-table tr:last-child td {
+    border-bottom: none;
+}
+
+.no-results-cell {
+    text-align: center;
+    padding: 40px !important;
+    color: #6c757d !important;
+    font-style: italic;
+}
+
+/* Horizontal Rules */
+hr {
+    border: none;
+    border-top: 1px solid #e9ecef;
+    margin: 32px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 16px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .filter-bar select,
+    .filter-bar input[type="text"] {
+        flex: none;
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card p {
+        font-size: 24px;
+    }
+
+    .chart-wrapper {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-container {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .event-log-table th,
+    .event-log-table td {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
