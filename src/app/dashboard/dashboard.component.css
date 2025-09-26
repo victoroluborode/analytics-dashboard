@@ -1,15 +1,16 @@
 /* Clean Minimal Dashboard CSS */
 
+/* --- General & Layout --- */
 * {
     box-sizing: border-box;
 }
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background-color: #f8f9fa;
+    background-color: #f0f2f5;
     margin: 0;
     padding: 0;
-    color: #2c3e50;
+    color: #333;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -20,11 +21,12 @@ body {
     padding: 24px;
     background-color: #ffffff;
     min-height: 100vh;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
-/* Header */
+/* --- Typography --- */
 h1 {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 600;
     color: #2c3e50;
     margin: 0 0 32px 0;
@@ -46,7 +48,7 @@ h3 {
     margin: 0 0 12px 0;
 }
 
-/* State Messages */
+/* --- State Messages --- */
 .state-message {
     padding: 16px 20px;
     border-radius: 4px;
@@ -83,15 +85,16 @@ h3 {
     padding: 0;
 }
 
-/* Filter Bar */
+/* --- Filter Bar --- */
 .filter-bar {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
     align-items: center;
     margin-bottom: 24px;
     padding: 16px;
     background-color: #f8f9fa;
-    border-radius: 4px;
+    border-radius: 8px;
     border: 1px solid #e9ecef;
     width: 100%;
 }
@@ -106,9 +109,7 @@ h3 {
     font-size: 14px;
     font-family: inherit;
     flex: 1;
-    /* Make each filter take equal space */
     min-width: 0;
-    /* Allow flex items to shrink below their content size */
 }
 
 .filter-bar select:focus,
@@ -122,12 +123,11 @@ h3 {
     color: #6c757d;
 }
 
-/* Reset button should not flex */
 .filter-bar button {
     flex-shrink: 0;
 }
 
-/* Buttons */
+/* --- Buttons --- */
 button {
     padding: 8px 16px;
     border: 1px solid #ced4da;
@@ -149,7 +149,6 @@ button:active {
     background-color: #e9ecef;
 }
 
-/* Primary button styles */
 .btn-primary,
 .state-message button {
     background-color: #007bff;
@@ -163,7 +162,7 @@ button:active {
     border-color: #004085;
 }
 
-/* Stats Grid */
+/* --- Stats Grid --- */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -174,8 +173,14 @@ button:active {
 .stat-card {
     padding: 20px;
     background-color: #ffffff;
+    border-radius: 8px;
     border: 1px solid #e9ecef;
-    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
 }
 
 .stat-card h3 {
@@ -194,34 +199,13 @@ button:active {
     margin: 0;
 }
 
-/* Chart Container */
-.chart-container {
-    margin: 24px 0;
-    background-color: #ffffff;
-    border: 1px solid #e9ecef;
-    border-radius: 4px;
-    padding: 20px;
-}
-
-.chart-container h3 {
-    margin-top: 0;
-    color: #2c3e50;
-    border-bottom: 1px solid #e9ecef;
-    padding-bottom: 12px;
-}
-
-.chart-wrapper {
-    position: relative;
-    height: 400px;
-    margin-top: 16px;
-}
-
-/* Events Log */
+/* --- Events Log --- */
 .events-log-container {
     background-color: #ffffff;
     border: 1px solid #e9ecef;
-    border-radius: 4px;
+    border-radius: 8px;
     padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .events-log-container h2 {
@@ -237,11 +221,11 @@ button:active {
     font-size: 14px;
 }
 
-/* Table */
+/* --- Table --- */
 .table-wrapper {
     overflow-x: auto;
     border: 1px solid #e9ecef;
-    border-radius: 4px;
+    border-radius: 8px;
 }
 
 .event-log-table {
@@ -251,13 +235,13 @@ button:active {
 }
 
 .event-log-table thead {
-    background-color: #f8f9fa;
+    background-color: #f1f4f9;
 }
 
 .event-log-table th {
     padding: 12px 16px;
     text-align: left;
-    font-weight: 500;
+    font-weight: 600;
     color: #495057;
     border-bottom: 1px solid #e9ecef;
     font-size: 14px;
@@ -272,8 +256,12 @@ button:active {
     font-size: 14px;
 }
 
+.event-log-table tr:nth-child(even) {
+    background-color: #fcfdfe;
+}
+
 .event-log-table tr:hover {
-    background-color: #f8f9fa;
+    background-color: #f5f6f7;
 }
 
 .event-log-table tr:last-child td {
@@ -287,14 +275,14 @@ button:active {
     font-style: italic;
 }
 
-/* Horizontal Rules */
+/* --- Horizontal Rules --- */
 hr {
     border: none;
     border-top: 1px solid #e9ecef;
     margin: 32px 0;
 }
 
-/* Responsive Design */
+/* --- Responsive Design --- */
 @media (max-width: 768px) {
     .dashboard-container {
         padding: 16px;
@@ -318,10 +306,6 @@ hr {
 
     .stat-card p {
         font-size: 24px;
-    }
-
-    .chart-wrapper {
-        height: 300px;
     }
 }
 

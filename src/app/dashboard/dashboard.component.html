@@ -26,7 +26,7 @@
         </select>
 
         <select [(ngModel)]="filters.platform" (ngModelChange)="onFilterChange()" title="Platform">
-            <option value="">-- All Platforms --</option>
+            <option value="">All Platforms</option>
             @if (platformOptions && platformOptions.length > 0) {
             @for (platform of platformOptions; track platform) {
             <option [value]="platform">{{ platform }}</option>
@@ -37,7 +37,7 @@
         </select>
 
         <select [(ngModel)]="filters.eventName" (ngModelChange)="onFilterChange()" title="Event Name">
-            <option value="">-- All Events --</option>
+            <option value="">All Events</option>
             @if (eventNameOptions && eventNameOptions.length > 0) {
             @for (name of eventNameOptions; track name) {
             <option [value]="name">{{ name }}</option>
@@ -48,7 +48,7 @@
         </select>
 
         <select title="Organization" [(ngModel)]="filters.organizationId" (ngModelChange)="onFilterChange()">
-            <option value="">-- All Organizations --</option>
+            <option value="">All Organizations</option>
             @if (organizations$ | async; as organizations) {
             @if (organizations && organizations.length > 0) {
             @for (org of organizations; track org.organizationId) {
